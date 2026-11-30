@@ -8,19 +8,18 @@ This is a Kotlin Multiplatform project targeting Android, iOS, Desktop.
 * [/app/desktopApp](./app/desktopApp) contains the Desktop (JVM) application entry point.
 
 ## Architecture
-[!Architecture Diagram](./docs/Architecture.png)
-
+![Architecture Diagram](./docs/Architecture.png)
 
 ## Sequence Diagrams
 
 ### Create Product
-[!Create Product](docs/diagram01.png)
+![Create Product](docs/diagram01.png)
 
 ### Load and Adjust Stock
-[!Load and Adjust Stock](docs/diagram02.png)
+![Load and Adjust Stock](docs/diagram02.png)
 
 ### Scan Products and Checkout
-[!Scan Products and Checkout](docs/diagram03.png)
+![Scan Products and Checkout](docs/diagram03.png)
 
 
 ### Build and Run Android Application
