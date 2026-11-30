@@ -1,0 +1,119 @@
+<resources>
+    <!-- App & Navigation -->
+    <string name="app_name">CaféScan</string>
+    <string name="nav_scanner">Scanner</string>
+    <string name="nav_today">Today</string>
+    <string name="nav_stock">Stock</string>
+    <string name="nav_catalog">Catalog</string>
+
+    <!-- HomeScreen -->
+    <string name="error_invalid_qr">Invalid QR — not a CaféScan product</string>
+    <string name="error_product_not_found">Product not found in catalog</string>
+    <string name="error_out_of_stock">Product out of stock</string>
+    <string name="items_count">%1$d items</string>
+    <string name="scanned_basket">Scanned Basket</string>
+    <string name="clear_all">Clear all</string>
+    <string name="total_balance">Total Balance</string>
+    <string name="charge_amount">Charge ₡%1$s</string>
+    <string name="basket_is_empty">Basket is empty</string>
+
+    <!-- Screen Titles -->
+    <string name="title_sale_registered">Sale registered</string>
+    <string name="title_catalog">Catalog</string>
+    <string name="title_new_product">New Product</string>
+    <string name="title_todays_stock">Today\'s Stock</string>
+    <string name="title_low_stock_alert">Low Stock Alert</string>
+    <string name="title_product_form">Product Form</string>
+    <string name="title_generated_qr">Generated QR</string>
+    <string name="title_sale_details">Sale Details</string>
+    <string name="title_sales_summary">Sales Summary</string>
+    <string name="title_daily_sales_summary">Daily Sales Summary</string>
+    <string name="title_sales_analytics">Sales Analytics &amp; Top Products</string>
+    <string name="title_todays_sales_breakdown">Today\'s Sales Breakdown</string>
+    <string name="title_most_sold_products">Most Sold Products</string>
+
+    <!-- Subtitles & Messages -->
+    <string name="subtitle_sales_analytics">Tap to filter by day &amp; view most sold items</string>
+    <string name="subtitle_add_edit_product">Add or Edit Product</string>
+    <string name="subtitle_sale_analysis">Sale Analysis</string>
+    <string name="subtitle_scanner_view">Scanner View</string>
+    <string name="subtitle_tap_product_update">Tap any product to update stock and price</string>
+    <string name="msg_no_products_inventory">No products in inventory yet.\nCreate one in the Catalog screen!</string>
+    <string name="msg_all_products_stocked">All products are well stocked!</string>
+    <string name="msg_no_low_stock">There are currently no items running low on stock.</string>
+    <string name="msg_no_sales_today">No sales registered today. Scan products on the Scanner screen to make a purchase.</string>
+    <string name="msg_stock_updated_automatically">Stock updated automatically</string>
+    <string name="msg_could_not_load_product">Could not load product</string>
+    <string name="msg_qr_not_available">QR not available</string>
+    <string name="msg_no_product_sales_period">No product sales registered for this period.</string>
+    <string name="order_item_details_format">Qty: %1$d · ₡%2$s unit</string>
+    <string name="top_product_details_format">%d sold · ₡%s unit</string>
+
+    <!-- Empty State -->
+    <string name="empty_state_title">No Items Found</string>
+    <string name="empty_state_subtitle">There are no items to display right now.</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="btn_save">Save</string>
+    <string name="btn_back">Back</string>
+    <string name="btn_go_back">Go back</string>
+    <string name="btn_print_qr">Print QR</string>
+    <string name="btn_share_image">Share image</string>
+    <string name="btn_save_and_generate_qr">Save and generate QR</string>
+    <string name="btn_delete">Delete</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_share">Share</string>
+    <string name="btn_print">Print</string>
+    <string name="btn_save_changes">Save Changes</string>
+    <string name="btn_delete_product">Delete Product</string>
+    <string name="label_icon">Icon</string>
+    <string name="label_product_name">Product name</string>
+    <string name="label_sale_price">Sale price</string>
+    <string name="label_estimated_profit">Estimated profit</string>
+    <string name="label_price">Price</string>
+    <string name="label_profit">Profit</string>
+    <string name="label_cost">Cost</string>
+    <string name="label_stock">Stock</string>
+    <string name="label_active_products">%1$d active products</string>
+    <string name="label_low_stock_count">%1$d products with low stock - tap to view</string>
+    <string name="label_products_require_attention">%d Products Require Attention</string>
+    <string name="label_product_qr_code">Product QR Code</string>
+    <string name="label_stock_quantity">Stock Quantity</string>
+    <string name="label_product_price">Product Price (₡)</string>
+    <string name="header_low_stock_products">LOW STOCK PRODUCTS</string>
+    <string name="error_product_name_exists">Product name already exists</string>
+    <string name="error_invalid_stock">Please enter a valid stock quantity</string>
+    <string name="error_invalid_price">Please enter a valid price</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_decrease">Decrease</string>
+    <string name="cd_increase">Increase</string>
+    <string name="cd_remove_item">Remove item</string>
+    <string name="cd_edit_stock_price">Edit Stock and Price</string>
+
+    <!-- Dialogs -->
+    <string name="dialog_delete_product_title">Delete Product?</string>
+    <string name="dialog_delete_product_msg">Are you sure you want to delete \"%s\"? It will be removed from active inventory.</string>
+    <string name="dialog_adjust_stock_price">Adjust Stock &amp; Price</string>
+
+    <!-- Metrics -->
+    <string name="metric_total_charged">Total Charged</string>
+    <string name="metric_est_profit">Est. Profit</string>
+    <string name="metric_items">Items</string>
+    <string name="metric_daily_total">Daily Total</string>
+    <string name="metric_total_revenue">Total Revenue</string>
+    <string name="metric_total_profit">Total Profit</string>
+    <string name="metric_sales_count">Sales Count</string>
+    <string name="metric_items_sold">Items Sold</string>
+
+    <!-- Status -->
+    <string name="status_healthy">Healthy</string>
+    <string name="status_running_out">Running Out</string>
+    <string name="status_low_stock">Low Stock</string>
+    <string name="status_out_of_stock">Out of Stock</string>
+
+    <!-- Filters -->
+    <string name="filter_7_days">7 Days</string>
+    <string name="filter_30_days">30 Days</string>
+    <string name="filter_all_time">All Time</string>
+</resources>
