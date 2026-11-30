@@ -10,11 +10,11 @@
     <string name="error_invalid_qr">QR inválido — no es un producto de CaféScan</string>
     <string name="error_product_not_found">Producto no encontrado en el catálogo</string>
     <string name="error_out_of_stock">Producto sin stock disponible</string>
-    <string name="items_count">%d artículos</string>
+    <string name="items_count">%1$d artículos</string>
     <string name="scanned_basket">Canasta escaneada</string>
     <string name="clear_all">Limpiar todo</string>
     <string name="total_balance">Balance total</string>
-    <string name="charge_amount">Cobrar ₡</string>
+    <string name="charge_amount">Cobrar ₡%1$s</string>
     <string name="basket_is_empty">Canasta vacía</string>
 
     <!-- Screen Titles -->
@@ -46,8 +46,8 @@
     <string name="msg_could_not_load_product">No se pudo cargar el producto</string>
     <string name="msg_qr_not_available">QR no disponible</string>
     <string name="msg_no_product_sales_period">No hay ventas de productos registradas para este periodo.</string>
-    <string name="order_item_details_format">Cant: %d · ₡%s unidad</string>
-    <string name="top_product_details_format">%d vendidos · ₡%s unidad</string>
+    <string name="order_item_details_format">Cant: %1$d · ₡%2$s unidad</string>
+    <string name="top_product_details_format">%1$d vendidos · ₡%2$s unidad</string>
 
     <!-- Empty State -->
     <string name="empty_state_title">No se encontraron artículos</string>
@@ -74,8 +74,8 @@
     <string name="label_profit">Ganancia</string>
     <string name="label_cost">Costo</string>
     <string name="label_stock">Stock</string>
-    <string name="label_active_products">%d productos activos</string>
-    <string name="label_low_stock_count">%d productos con stock bajo - toca para ver</string>
+    <string name="label_active_products">%1$d productos activos</string>
+    <string name="label_low_stock_count">%1$d productos con stock bajo - toca para ver</string>
     <string name="label_products_require_attention">%d Productos Requieren Atención</string>
     <string name="label_product_qr_code">Código QR del producto</string>
     <string name="label_stock_quantity">Cantidad de stock</string>

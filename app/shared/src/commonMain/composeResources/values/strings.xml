@@ -10,11 +10,11 @@
     <string name="error_invalid_qr">Invalid QR — not a CaféScan product</string>
     <string name="error_product_not_found">Product not found in catalog</string>
     <string name="error_out_of_stock">Product out of stock</string>
-    <string name="items_count">%d items</string>
+    <string name="items_count">%1$d items</string>
     <string name="scanned_basket">Scanned Basket</string>
     <string name="clear_all">Clear all</string>
     <string name="total_balance">Total Balance</string>
-    <string name="charge_amount">Charge ₡%s</string>
+    <string name="charge_amount">Charge ₡%1$s</string>
     <string name="basket_is_empty">Basket is empty</string>
 
     <!-- Screen Titles -->
@@ -46,7 +46,7 @@
     <string name="msg_could_not_load_product">Could not load product</string>
     <string name="msg_qr_not_available">QR not available</string>
     <string name="msg_no_product_sales_period">No product sales registered for this period.</string>
-    <string name="order_item_details_format">Qty: %d · ₡%s unit</string>
+    <string name="order_item_details_format">Qty: %1$d · ₡%2$s unit</string>
     <string name="top_product_details_format">%d sold · ₡%s unit</string>
 
     <!-- Empty State -->
@@ -74,8 +74,8 @@
     <string name="label_profit">Profit</string>
     <string name="label_cost">Cost</string>
     <string name="label_stock">Stock</string>
-    <string name="label_active_products">%d active products</string>
-    <string name="label_low_stock_count">%d products with low stock - tap to view</string>
+    <string name="label_active_products">%1$d active products</string>
+    <string name="label_low_stock_count">%1$d products with low stock - tap to view</string>
     <string name="label_products_require_attention">%d Products Require Attention</string>
     <string name="label_product_qr_code">Product QR Code</string>
     <string name="label_stock_quantity">Stock Quantity</string>
