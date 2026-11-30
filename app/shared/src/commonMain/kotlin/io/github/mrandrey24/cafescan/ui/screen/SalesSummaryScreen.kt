@@ -65,9 +65,24 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import cafescan.app.shared.generated.resources.Res
+import cafescan.app.shared.generated.resources.btn_back
+import cafescan.app.shared.generated.resources.filter_30_days
+import cafescan.app.shared.generated.resources.filter_7_days
+import cafescan.app.shared.generated.resources.filter_all_time
+import cafescan.app.shared.generated.resources.metric_items_sold
+import cafescan.app.shared.generated.resources.metric_sales_count
+import cafescan.app.shared.generated.resources.metric_total_profit
+import cafescan.app.shared.generated.resources.metric_total_revenue
+import cafescan.app.shared.generated.resources.msg_no_product_sales_period
+import cafescan.app.shared.generated.resources.nav_today
+import cafescan.app.shared.generated.resources.title_daily_sales_summary
+import cafescan.app.shared.generated.resources.title_most_sold_products
+import cafescan.app.shared.generated.resources.top_product_details_format
 import io.github.mrandrey24.cafescan.domain.entities.TopProduct
 import io.github.mrandrey24.cafescan.presentation.SaleViewModel
 import io.github.mrandrey24.cafescan.ui.components.MetricCard
+import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -76,14 +91,20 @@ fun SalesSummaryScreen(
     viewModel: SaleViewModel,
 ) {
   val uiState by viewModel.uiState.collectAsState()
-  val filterOptions = listOf(1 to "Today", 7 to "7 Days", 30 to "30 Days", 365 to "All Time")
+  val filterOptions =
+      listOf(
+          1 to stringResource(Res.string.nav_today),
+          7 to stringResource(Res.string.filter_7_days),
+          30 to stringResource(Res.string.filter_30_days),
+          365 to stringResource(Res.string.filter_all_time),
+      )
 
   Scaffold(
       topBar = {
         CenterAlignedTopAppBar(
             title = {
               Text(
-                  "Daily Sales Summary",
+                  stringResource(Res.string.title_daily_sales_summary),
                   style = MaterialTheme.typography.titleLarge,
                   fontWeight = FontWeight.Bold,
                   color = MaterialTheme.colorScheme.onSurface,
@@ -93,7 +114,7 @@ fun SalesSummaryScreen(
               IconButton(onClick = onBack) {
                 Icon(
                     Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Back",
+                    contentDescription = stringResource(Res.string.btn_back),
                     tint = MaterialTheme.colorScheme.primary,
                 )
               }
@@ -149,12 +170,12 @@ fun SalesSummaryScreen(
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
           Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             MetricCard(
-                label = "Total Revenue",
+                label = stringResource(Res.string.metric_total_revenue),
                 value = "₡${uiState.totalChargedToday}",
                 modifier = Modifier.weight(1f),
             )
             MetricCard(
-                label = "Total Profit",
+                label = stringResource(Res.string.metric_total_profit),
                 value = "+₡${uiState.totalProfitToday}",
                 valueColor = MaterialTheme.colorScheme.tertiary,
                 modifier = Modifier.weight(1f),
@@ -162,13 +183,13 @@ fun SalesSummaryScreen(
           }
           Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             MetricCard(
-                label = "Sales Count",
+                label = stringResource(Res.string.metric_sales_count),
                 value = "${uiState.todaySales.size}",
                 icon = Icons.AutoMirrored.Filled.TrendingUp,
                 modifier = Modifier.weight(1f),
             )
             MetricCard(
-                label = "Items Sold",
+                label = stringResource(Res.string.metric_items_sold),
                 value = "${uiState.totalItemsToday}",
                 icon = Icons.Default.Inventory,
                 modifier = Modifier.weight(1f),
@@ -180,7 +201,7 @@ fun SalesSummaryScreen(
       // Top Products Header
       item {
         Text(
-            text = "Most Sold Products",
+            text = stringResource(Res.string.title_most_sold_products),
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -195,7 +216,7 @@ fun SalesSummaryScreen(
               contentAlignment = Alignment.Center,
           ) {
             Text(
-                "No product sales registered for this period.",
+                stringResource(Res.string.msg_no_product_sales_period),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.outline,
             )
@@ -253,7 +274,12 @@ fun TopProductRowItem(rank: Int, product: TopProduct) {
               fontWeight = FontWeight.Bold,
           )
           Text(
-              text = "${product.totalSold} sold · ₡${product.price} unit",
+              text =
+                  stringResource(
+                      Res.string.top_product_details_format,
+                      product.totalSold,
+                      product.price,
+                  ),
               style = MaterialTheme.typography.bodySmall,
               color = MaterialTheme.colorScheme.outline,
           )

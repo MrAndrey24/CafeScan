@@ -43,6 +43,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import cafescan.app.shared.generated.resources.Res
+import cafescan.app.shared.generated.resources.btn_back
+import cafescan.app.shared.generated.resources.nav_scanner
+import cafescan.app.shared.generated.resources.subtitle_scanner_view
+import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -52,7 +57,7 @@ fun ScannerScreen(onBack: () -> Unit) {
         CenterAlignedTopAppBar(
             title = {
               Text(
-                  "Scanner",
+                  stringResource(Res.string.nav_scanner),
                   style = MaterialTheme.typography.titleLarge,
                   fontWeight = FontWeight.Bold,
                   color = MaterialTheme.colorScheme.onSurface,
@@ -62,7 +67,7 @@ fun ScannerScreen(onBack: () -> Unit) {
               IconButton(onClick = onBack) {
                 Icon(
                     Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Back",
+                    contentDescription = stringResource(Res.string.btn_back),
                     tint = MaterialTheme.colorScheme.primary,
                 )
               }
@@ -78,7 +83,7 @@ fun ScannerScreen(onBack: () -> Unit) {
         verticalArrangement = Arrangement.Center,
     ) {
       Text(
-          "Scanner View",
+          stringResource(Res.string.subtitle_scanner_view),
           style = MaterialTheme.typography.titleMedium,
           fontWeight = FontWeight.SemiBold,
           color = MaterialTheme.colorScheme.onSurface,

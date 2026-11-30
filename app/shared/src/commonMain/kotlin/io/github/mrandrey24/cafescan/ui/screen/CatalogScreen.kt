@@ -76,7 +76,24 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import cafescan.app.shared.generated.resources.Res
+import cafescan.app.shared.generated.resources.btn_back
+import cafescan.app.shared.generated.resources.btn_save
+import cafescan.app.shared.generated.resources.btn_save_and_generate_qr
+import cafescan.app.shared.generated.resources.error_product_name_exists
+import cafescan.app.shared.generated.resources.label_cost
+import cafescan.app.shared.generated.resources.label_estimated_profit
+import cafescan.app.shared.generated.resources.label_icon
+import cafescan.app.shared.generated.resources.label_product_name
+import cafescan.app.shared.generated.resources.label_sale_price
+import cafescan.app.shared.generated.resources.label_stock
+import cafescan.app.shared.generated.resources.nav_catalog
+import cafescan.app.shared.generated.resources.nav_scanner
+import cafescan.app.shared.generated.resources.nav_stock
+import cafescan.app.shared.generated.resources.nav_today
+import cafescan.app.shared.generated.resources.title_new_product
 import io.github.mrandrey24.cafescan.presentation.ProductViewModel
+import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -105,7 +122,7 @@ fun CatalogScreen(
         CenterAlignedTopAppBar(
             title = {
               Text(
-                  "New Product",
+                  stringResource(Res.string.title_new_product),
                   style = MaterialTheme.typography.titleLarge,
                   fontWeight = FontWeight.Bold,
                   color = MaterialTheme.colorScheme.onSurface,
@@ -115,7 +132,7 @@ fun CatalogScreen(
               IconButton(onClick = onBack) {
                 Icon(
                     Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Back",
+                    contentDescription = stringResource(Res.string.btn_back),
                     tint = MaterialTheme.colorScheme.primary,
                 )
               }
@@ -123,7 +140,7 @@ fun CatalogScreen(
             actions = {
               TextButton(onClick = { viewModel.saveProduct() }, enabled = uiState.isFormValid) {
                 Text(
-                    "Save",
+                    stringResource(Res.string.btn_save),
                     color =
                         if (uiState.isFormValid) MaterialTheme.colorScheme.primary
                         else MaterialTheme.colorScheme.outline,
@@ -143,26 +160,46 @@ fun CatalogScreen(
           NavigationBarItem(
               selected = false,
               onClick = onNavigateToScanner,
-              icon = { Icon(Icons.Default.QrCodeScanner, contentDescription = "Scanner") },
-              label = { Text("Scanner") },
+              icon = {
+                Icon(
+                    Icons.Default.QrCodeScanner,
+                    contentDescription = stringResource(Res.string.nav_scanner),
+                )
+              },
+              label = { Text(stringResource(Res.string.nav_scanner)) },
           )
           NavigationBarItem(
               selected = false,
               onClick = onNavigateToDashboard,
-              icon = { Icon(Icons.Default.History, contentDescription = "Today") },
-              label = { Text("Today") },
+              icon = {
+                Icon(
+                    Icons.Default.History,
+                    contentDescription = stringResource(Res.string.nav_today),
+                )
+              },
+              label = { Text(stringResource(Res.string.nav_today)) },
           )
           NavigationBarItem(
               selected = false,
               onClick = onNavigateToInventory,
-              icon = { Icon(Icons.Default.Inventory, contentDescription = "Stock") },
-              label = { Text("Stock") },
+              icon = {
+                Icon(
+                    Icons.Default.Inventory,
+                    contentDescription = stringResource(Res.string.nav_stock),
+                )
+              },
+              label = { Text(stringResource(Res.string.nav_stock)) },
           )
           NavigationBarItem(
               selected = true,
               onClick = { /* Already here */ },
-              icon = { Icon(Icons.Default.LocalOffer, contentDescription = "Catalog") },
-              label = { Text("Catalog") },
+              icon = {
+                Icon(
+                    Icons.Default.LocalOffer,
+                    contentDescription = stringResource(Res.string.nav_catalog),
+                )
+              },
+              label = { Text(stringResource(Res.string.nav_catalog)) },
               colors =
                   NavigationBarItemDefaults.colors(
                       selectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -185,7 +222,7 @@ fun CatalogScreen(
       // Icon Selector
       Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
-            "Icon",
+            stringResource(Res.string.label_icon),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.outline,
         )
@@ -222,7 +259,7 @@ fun CatalogScreen(
       // Product Name
       Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
-            "Product name",
+            stringResource(Res.string.label_product_name),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.outline,
         )
@@ -243,7 +280,7 @@ fun CatalogScreen(
 
         if (uiState.isProductNameExists) {
           Text(
-              "Product name already exists",
+              stringResource(Res.string.error_product_name_exists),
               color = MaterialTheme.colorScheme.error,
               style = MaterialTheme.typography.labelSmall,
           )
@@ -254,7 +291,7 @@ fun CatalogScreen(
       Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
           Text(
-              "Sale price",
+              stringResource(Res.string.label_sale_price),
               style = MaterialTheme.typography.labelLarge,
               color = MaterialTheme.colorScheme.outline,
           )
@@ -273,7 +310,7 @@ fun CatalogScreen(
         }
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
           Text(
-              "Cost",
+              stringResource(Res.string.label_cost),
               style = MaterialTheme.typography.labelLarge,
               color = MaterialTheme.colorScheme.outline,
           )
@@ -295,7 +332,7 @@ fun CatalogScreen(
       // Profit line
       Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
         Text(
-            "Estimated profit",
+            stringResource(Res.string.label_estimated_profit),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.outline,
         )
@@ -310,7 +347,7 @@ fun CatalogScreen(
       // Stock
       Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
-            "Stock",
+            stringResource(Res.string.label_stock),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.outline,
         )
@@ -342,7 +379,11 @@ fun CatalogScreen(
                   contentColor = MaterialTheme.colorScheme.onSecondary,
               ),
       ) {
-        Text("Save and generate QR", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+        Text(
+            stringResource(Res.string.btn_save_and_generate_qr),
+            fontWeight = FontWeight.Bold,
+            fontSize = 16.sp,
+        )
       }
 
       Spacer(modifier = Modifier.height(24.dp))

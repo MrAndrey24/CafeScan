@@ -38,6 +38,7 @@ kotlin {
     minSdk = 24
 
     compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
+    androidResources { enable = true }
   }
 
   listOf(iosArm64(), iosSimulatorArm64()).forEach { iosTarget ->

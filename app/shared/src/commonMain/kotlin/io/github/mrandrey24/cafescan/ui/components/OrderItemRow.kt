@@ -50,7 +50,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import cafescan.app.shared.generated.resources.Res
+import cafescan.app.shared.generated.resources.cd_decrease
+import cafescan.app.shared.generated.resources.cd_increase
+import cafescan.app.shared.generated.resources.cd_remove_item
 import io.github.mrandrey24.cafescan.domain.entities.OrderItem
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun OrderItemRow(
@@ -113,7 +118,7 @@ fun OrderItemRow(
           IconButton(onClick = onDecrease, modifier = Modifier.size(32.dp)) {
             Icon(
                 Icons.Default.Remove,
-                contentDescription = "Decrease",
+                contentDescription = stringResource(Res.string.cd_decrease),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(16.dp),
             )
@@ -127,7 +132,7 @@ fun OrderItemRow(
           IconButton(onClick = onIncrease, modifier = Modifier.size(32.dp)) {
             Icon(
                 Icons.Default.Add,
-                contentDescription = "Increase",
+                contentDescription = stringResource(Res.string.cd_increase),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(16.dp),
             )
@@ -142,7 +147,7 @@ fun OrderItemRow(
         ) {
           Icon(
               imageVector = Icons.Default.Delete,
-              contentDescription = "Remove item",
+              contentDescription = stringResource(Res.string.cd_remove_item),
               tint = MaterialTheme.colorScheme.error,
               modifier = Modifier.size(20.dp),
           )

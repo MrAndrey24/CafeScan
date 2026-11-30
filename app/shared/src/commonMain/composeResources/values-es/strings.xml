@@ -1,0 +1,119 @@
+<resources>
+    <!-- App & Navigation -->
+    <string name="app_name">CaféScan</string>
+    <string name="nav_scanner">Escanear</string>
+    <string name="nav_today">Hoy</string>
+    <string name="nav_stock">Inventario</string>
+    <string name="nav_catalog">Catálogo</string>
+
+    <!-- HomeScreen -->
+    <string name="error_invalid_qr">QR inválido — no es un producto de CaféScan</string>
+    <string name="error_product_not_found">Producto no encontrado en el catálogo</string>
+    <string name="error_out_of_stock">Producto sin stock disponible</string>
+    <string name="items_count">%d artículos</string>
+    <string name="scanned_basket">Canasta escaneada</string>
+    <string name="clear_all">Limpiar todo</string>
+    <string name="total_balance">Balance total</string>
+    <string name="charge_amount">Cobrar ₡</string>
+    <string name="basket_is_empty">Canasta vacía</string>
+
+    <!-- Screen Titles -->
+    <string name="title_sale_registered">Venta registrada</string>
+    <string name="title_catalog">Catálogo</string>
+    <string name="title_new_product">Nuevo Producto</string>
+    <string name="title_todays_stock">Stock de Hoy</string>
+    <string name="title_low_stock_alert">Alerta de Stock Bajo</string>
+    <string name="title_product_form">Formulario de Producto</string>
+    <string name="title_generated_qr">QR Generado</string>
+    <string name="title_sale_details">Detalles de Venta</string>
+    <string name="title_sales_summary">Resumen de Ventas</string>
+    <string name="title_daily_sales_summary">Resumen de Ventas Diarias</string>
+    <string name="title_sales_analytics">Análisis de Ventas y Top Productos</string>
+    <string name="title_todays_sales_breakdown">Desglose de Ventas de Hoy</string>
+    <string name="title_most_sold_products">Productos Más Vendidos</string>
+
+    <!-- Subtitles & Messages -->
+    <string name="subtitle_sales_analytics">Toca para filtrar por día y ver artículos más vendidos</string>
+    <string name="subtitle_add_edit_product">Agregar o Editar Producto</string>
+    <string name="subtitle_sale_analysis">Análisis de Venta</string>
+    <string name="subtitle_scanner_view">Vista de Escáner</string>
+    <string name="subtitle_tap_product_update">Toca cualquier producto para actualizar stock y precio</string>
+    <string name="msg_no_products_inventory">Aún no hay productos en el inventario.\n¡Crea uno en la pantalla de Catálogo!</string>
+    <string name="msg_all_products_stocked">¡Todos los productos tienen buen stock!</string>
+    <string name="msg_no_low_stock">Actualmente no hay artículos con stock bajo.</string>
+    <string name="msg_no_sales_today">No hay ventas registradas hoy. Escanea productos en la pantalla de Scanner para realizar una compra.</string>
+    <string name="msg_stock_updated_automatically">Inventario actualizado automáticamente</string>
+    <string name="msg_could_not_load_product">No se pudo cargar el producto</string>
+    <string name="msg_qr_not_available">QR no disponible</string>
+    <string name="msg_no_product_sales_period">No hay ventas de productos registradas para este periodo.</string>
+    <string name="order_item_details_format">Cant: %d · ₡%s unidad</string>
+    <string name="top_product_details_format">%d vendidos · ₡%s unidad</string>
+
+    <!-- Empty State -->
+    <string name="empty_state_title">No se encontraron artículos</string>
+    <string name="empty_state_subtitle">No hay artículos para mostrar en este momento.</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="btn_save">Guardar</string>
+    <string name="btn_back">Atrás</string>
+    <string name="btn_go_back">Volver</string>
+    <string name="btn_print_qr">Imprimir QR</string>
+    <string name="btn_share_image">Compartir imagen</string>
+    <string name="btn_save_and_generate_qr">Guardar y generar QR</string>
+    <string name="btn_delete">Eliminar</string>
+    <string name="btn_cancel">Cancelar</string>
+    <string name="btn_share">Compartir</string>
+    <string name="btn_print">Imprimir</string>
+    <string name="btn_save_changes">Guardar cambios</string>
+    <string name="btn_delete_product">Eliminar producto</string>
+    <string name="label_icon">Icono</string>
+    <string name="label_product_name">Nombre del producto</string>
+    <string name="label_sale_price">Precio de venta</string>
+    <string name="label_estimated_profit">Ganancia estimada</string>
+    <string name="label_price">Precio</string>
+    <string name="label_profit">Ganancia</string>
+    <string name="label_cost">Costo</string>
+    <string name="label_stock">Stock</string>
+    <string name="label_active_products">%d productos activos</string>
+    <string name="label_low_stock_count">%d productos con stock bajo - toca para ver</string>
+    <string name="label_products_require_attention">%d Productos Requieren Atención</string>
+    <string name="label_product_qr_code">Código QR del producto</string>
+    <string name="label_stock_quantity">Cantidad de stock</string>
+    <string name="label_product_price">Precio del producto (₡)</string>
+    <string name="header_low_stock_products">PRODUCTOS CON STOCK BAJO</string>
+    <string name="error_product_name_exists">El nombre del producto ya existe</string>
+    <string name="error_invalid_stock">Por favor ingresa una cantidad de stock válida</string>
+    <string name="error_invalid_price">Por favor ingresa un precio válido</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_decrease">Disminuir</string>
+    <string name="cd_increase">Aumentar</string>
+    <string name="cd_remove_item">Eliminar artículo</string>
+    <string name="cd_edit_stock_price">Editar stock y precio</string>
+
+    <!-- Dialogs -->
+    <string name="dialog_delete_product_title">¿Eliminar producto?</string>
+    <string name="dialog_delete_product_msg">¿Estás seguro de que deseas eliminar \"%s\"? Se removerá del inventario activo.</string>
+    <string name="dialog_adjust_stock_price">Ajustar stock y precio</string>
+
+    <!-- Metrics -->
+    <string name="metric_total_charged">Total Cobrado</string>
+    <string name="metric_est_profit">Ganancia Est.</string>
+    <string name="metric_items">Artículos</string>
+    <string name="metric_daily_total">Total Diario</string>
+    <string name="metric_total_revenue">Ingresos Totales</string>
+    <string name="metric_total_profit">Ganancia Total</string>
+    <string name="metric_sales_count">Conteo de Ventas</string>
+    <string name="metric_items_sold">Artículos Vendidos</string>
+
+    <!-- Status -->
+    <string name="status_healthy">Saludable</string>
+    <string name="status_running_out">Por Agotarse</string>
+    <string name="status_low_stock">Stock Bajo</string>
+    <string name="status_out_of_stock">Sin Stock</string>
+
+    <!-- Filters -->
+    <string name="filter_7_days">7 Días</string>
+    <string name="filter_30_days">30 Días</string>
+    <string name="filter_all_time">Todo el Tiempo</string>
+</resources>

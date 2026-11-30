@@ -74,8 +74,23 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import cafescan.app.shared.generated.resources.Res
+import cafescan.app.shared.generated.resources.btn_back
+import cafescan.app.shared.generated.resources.btn_go_back
+import cafescan.app.shared.generated.resources.btn_print_qr
+import cafescan.app.shared.generated.resources.btn_share_image
+import cafescan.app.shared.generated.resources.label_price
+import cafescan.app.shared.generated.resources.label_profit
+import cafescan.app.shared.generated.resources.msg_could_not_load_product
+import cafescan.app.shared.generated.resources.msg_qr_not_available
+import cafescan.app.shared.generated.resources.nav_catalog
+import cafescan.app.shared.generated.resources.nav_scanner
+import cafescan.app.shared.generated.resources.nav_stock
+import cafescan.app.shared.generated.resources.nav_today
+import cafescan.app.shared.generated.resources.title_generated_qr
 import io.github.mrandrey24.cafescan.presentation.QrViewModel
 import io.github.mrandrey24.cafescan.ui.components.StatSmallCard
+import org.jetbrains.compose.resources.stringResource
 import qrgenerator.QRCodeImage
 import qrgenerator.shareQrCodeImage
 
@@ -98,7 +113,7 @@ fun QrPreviewScreen(
         CenterAlignedTopAppBar(
             title = {
               Text(
-                  "Generated QR",
+                  stringResource(Res.string.title_generated_qr),
                   style = MaterialTheme.typography.titleLarge,
                   fontWeight = FontWeight.Bold,
                   color = MaterialTheme.colorScheme.onSurface,
@@ -108,7 +123,7 @@ fun QrPreviewScreen(
               IconButton(onClick = onBack) {
                 Icon(
                     Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Back",
+                    contentDescription = stringResource(Res.string.btn_back),
                     tint = MaterialTheme.colorScheme.primary,
                 )
               }
@@ -125,26 +140,46 @@ fun QrPreviewScreen(
           NavigationBarItem(
               selected = false,
               onClick = onNavigateToScanner,
-              icon = { Icon(Icons.Default.QrCodeScanner, "Scanner") },
-              label = { Text("Scanner") },
+              icon = {
+                Icon(
+                    Icons.Default.QrCodeScanner,
+                    contentDescription = stringResource(Res.string.nav_scanner),
+                )
+              },
+              label = { Text(stringResource(Res.string.nav_scanner)) },
           )
           NavigationBarItem(
               selected = false,
               onClick = onNavigateToDashboard,
-              icon = { Icon(Icons.Default.History, "Today") },
-              label = { Text("Today") },
+              icon = {
+                Icon(
+                    Icons.Default.History,
+                    contentDescription = stringResource(Res.string.nav_today),
+                )
+              },
+              label = { Text(stringResource(Res.string.nav_today)) },
           )
           NavigationBarItem(
               selected = false,
               onClick = onNavigateToInventory,
-              icon = { Icon(Icons.Default.Inventory, "Stock") },
-              label = { Text("Stock") },
+              icon = {
+                Icon(
+                    Icons.Default.Inventory,
+                    contentDescription = stringResource(Res.string.nav_stock),
+                )
+              },
+              label = { Text(stringResource(Res.string.nav_stock)) },
           )
           NavigationBarItem(
               selected = true,
               onClick = {},
-              icon = { Icon(Icons.Default.LocalOffer, "Catalog") },
-              label = { Text("Catalog") },
+              icon = {
+                Icon(
+                    Icons.Default.LocalOffer,
+                    contentDescription = stringResource(Res.string.nav_catalog),
+                )
+              },
+              label = { Text(stringResource(Res.string.nav_catalog)) },
               colors =
                   NavigationBarItemDefaults.colors(
                       selectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -171,11 +206,11 @@ fun QrPreviewScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
           Text(
-              "Could not load product",
+              stringResource(Res.string.msg_could_not_load_product),
               style = MaterialTheme.typography.bodyLarge,
               color = MaterialTheme.colorScheme.outline,
           )
-          TextButton(onClick = onBack) { Text("Go back") }
+          TextButton(onClick = onBack) { Text(stringResource(Res.string.btn_go_back)) }
         }
       }
       return@Scaffold
@@ -228,7 +263,7 @@ fun QrPreviewScreen(
                 contentAlignment = Alignment.Center,
             ) {
               Text(
-                  "QR not available",
+                  stringResource(Res.string.msg_qr_not_available),
                   style = MaterialTheme.typography.bodySmall,
                   color = MaterialTheme.colorScheme.outline,
               )
@@ -263,9 +298,13 @@ fun QrPreviewScreen(
           else 0
 
       Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        StatSmallCard(label = "Price", value = "₡${product.price}", modifier = Modifier.weight(1f))
         StatSmallCard(
-            label = "Profit",
+            label = stringResource(Res.string.label_price),
+            value = "₡${product.price}",
+            modifier = Modifier.weight(1f),
+        )
+        StatSmallCard(
+            label = stringResource(Res.string.label_profit),
             value = "$marginPercent%",
             valueColor = MaterialTheme.colorScheme.tertiary,
             modifier = Modifier.weight(1f),
@@ -288,7 +327,7 @@ fun QrPreviewScreen(
                     contentColor = MaterialTheme.colorScheme.onSecondary,
                 ),
         ) {
-          Text("Print QR", fontWeight = FontWeight.Bold)
+          Text(stringResource(Res.string.btn_print_qr), fontWeight = FontWeight.Bold)
         }
 
         OutlinedButton(
@@ -302,7 +341,7 @@ fun QrPreviewScreen(
                 ),
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)),
         ) {
-          Text("Share image", fontWeight = FontWeight.Bold)
+          Text(stringResource(Res.string.btn_share_image), fontWeight = FontWeight.Bold)
         }
       }
 

@@ -43,6 +43,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import cafescan.app.shared.generated.resources.Res
+import cafescan.app.shared.generated.resources.btn_back
+import cafescan.app.shared.generated.resources.subtitle_sale_analysis
+import cafescan.app.shared.generated.resources.title_sale_details
+import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -52,7 +57,7 @@ fun SaleDetailScreen(onBack: () -> Unit) {
         CenterAlignedTopAppBar(
             title = {
               Text(
-                  "Sale Details",
+                  stringResource(Res.string.title_sale_details),
                   style = MaterialTheme.typography.titleLarge,
                   fontWeight = FontWeight.Bold,
                   color = MaterialTheme.colorScheme.onSurface,
@@ -62,7 +67,7 @@ fun SaleDetailScreen(onBack: () -> Unit) {
               IconButton(onClick = onBack) {
                 Icon(
                     Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Back",
+                    contentDescription = stringResource(Res.string.btn_back),
                     tint = MaterialTheme.colorScheme.primary,
                 )
               }
@@ -78,7 +83,7 @@ fun SaleDetailScreen(onBack: () -> Unit) {
         verticalArrangement = Arrangement.Center,
     ) {
       Text(
-          "Sale Analysis",
+          stringResource(Res.string.subtitle_sale_analysis),
           style = MaterialTheme.typography.titleMedium,
           fontWeight = FontWeight.SemiBold,
           color = MaterialTheme.colorScheme.onSurface,

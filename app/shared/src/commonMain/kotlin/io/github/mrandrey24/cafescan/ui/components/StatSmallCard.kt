@@ -40,10 +40,10 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun StatSmallCard(
+    modifier: Modifier = Modifier,
     label: String,
     value: String,
     valueColor: Color = Color.Black,
-    modifier: Modifier = Modifier,
 ) {
   Card(
       modifier = modifier.height(80.dp),

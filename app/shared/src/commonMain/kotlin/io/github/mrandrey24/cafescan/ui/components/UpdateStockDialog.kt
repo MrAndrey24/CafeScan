@@ -67,8 +67,24 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import cafescan.app.shared.generated.resources.Res
+import cafescan.app.shared.generated.resources.btn_cancel
+import cafescan.app.shared.generated.resources.btn_delete
+import cafescan.app.shared.generated.resources.btn_delete_product
+import cafescan.app.shared.generated.resources.btn_print
+import cafescan.app.shared.generated.resources.btn_save_changes
+import cafescan.app.shared.generated.resources.btn_share
+import cafescan.app.shared.generated.resources.dialog_adjust_stock_price
+import cafescan.app.shared.generated.resources.dialog_delete_product_msg
+import cafescan.app.shared.generated.resources.dialog_delete_product_title
+import cafescan.app.shared.generated.resources.error_invalid_price
+import cafescan.app.shared.generated.resources.error_invalid_stock
+import cafescan.app.shared.generated.resources.label_product_price
+import cafescan.app.shared.generated.resources.label_product_qr_code
+import cafescan.app.shared.generated.resources.label_stock_quantity
 import io.github.mrandrey24.cafescan.domain.entities.QrPayload
 import io.github.mrandrey24.cafescan.domain.entities.StockItem
+import org.jetbrains.compose.resources.stringResource
 import qrgenerator.QRCodeImage
 import qrgenerator.shareQrCodeImage
 
@@ -87,20 +103,22 @@ fun UpdateStockDialog(
 
   val currentStock = stockText.toIntOrNull() ?: 0
 
+  val invalidStockError = stringResource(Res.string.error_invalid_stock)
+  val invalidPriceError = stringResource(Res.string.error_invalid_price)
+
   if (showDeleteConfirmation) {
     AlertDialog(
         onDismissRequest = { showDeleteConfirmation = false },
         title = {
           Text(
-              text = "Delete Product?",
+              text = stringResource(Res.string.dialog_delete_product_title),
               style = MaterialTheme.typography.titleMedium,
               fontWeight = FontWeight.Bold,
           )
         },
         text = {
           Text(
-              text =
-                  "Are you sure you want to delete \"${item.product.name}\"? It will be removed from active inventory.",
+              text = stringResource(Res.string.dialog_delete_product_msg, item.product.name),
               style = MaterialTheme.typography.bodyMedium,
           )
         },
@@ -118,7 +136,7 @@ fun UpdateStockDialog(
                   ),
               shape = RoundedCornerShape(12.dp),
           ) {
-            Text("Delete")
+            Text(stringResource(Res.string.btn_delete))
           }
         },
         dismissButton = {
@@ -126,7 +144,7 @@ fun UpdateStockDialog(
               onClick = { showDeleteConfirmation = false },
               shape = RoundedCornerShape(12.dp),
           ) {
-            Text("Cancel")
+            Text(stringResource(Res.string.btn_cancel))
           }
         },
         shape = RoundedCornerShape(20.dp),
@@ -163,7 +181,7 @@ fun UpdateStockDialog(
                   fontWeight = FontWeight.Bold,
               )
               Text(
-                  text = "Adjust Stock & Price",
+                  text = stringResource(Res.string.dialog_adjust_stock_price),
                   style = MaterialTheme.typography.bodySmall,
                   color = MaterialTheme.colorScheme.outline,
               )
@@ -174,7 +192,7 @@ fun UpdateStockDialog(
             IconButton(onClick = { showDeleteConfirmation = true }) {
               Icon(
                   imageVector = Icons.Default.Delete,
-                  contentDescription = "Delete Product",
+                  contentDescription = stringResource(Res.string.btn_delete_product),
                   tint = MaterialTheme.colorScheme.error,
               )
             }
@@ -193,7 +211,7 @@ fun UpdateStockDialog(
               verticalArrangement = Arrangement.spacedBy(6.dp),
           ) {
             Text(
-                text = "Product QR Code",
+                text = stringResource(Res.string.label_product_qr_code),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -241,11 +259,15 @@ fun UpdateStockDialog(
               ) {
                 Icon(
                     imageVector = Icons.Default.Share,
-                    contentDescription = "Share QR",
+                    contentDescription = stringResource(Res.string.btn_share),
                     modifier = Modifier.size(16.dp),
                 )
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("Share", fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                Text(
+                    stringResource(Res.string.btn_share),
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold,
+                )
               }
 
               OutlinedButton(
@@ -256,11 +278,15 @@ fun UpdateStockDialog(
               ) {
                 Icon(
                     imageVector = Icons.Default.Print,
-                    contentDescription = "Print QR",
+                    contentDescription = stringResource(Res.string.btn_print),
                     modifier = Modifier.size(16.dp),
                 )
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("Print", fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                Text(
+                    stringResource(Res.string.btn_print),
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold,
+                )
               }
             }
           }
@@ -268,7 +294,7 @@ fun UpdateStockDialog(
           // Stock section
           Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
-                text = "Stock Quantity",
+                text = stringResource(Res.string.label_stock_quantity),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -311,7 +337,7 @@ fun UpdateStockDialog(
           // Price section
           Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
-                text = "Product Price (₡)",
+                text = stringResource(Res.string.label_product_price),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -346,18 +372,18 @@ fun UpdateStockDialog(
               val stockVal = stockText.toIntOrNull()
               val priceVal = priceText.toDoubleOrNull()
               if (stockVal == null || stockVal < 0) {
-                errorMessage = "Please enter a valid stock quantity"
+                errorMessage = invalidStockError
                 return@Button
               }
               if (priceVal == null || priceVal < 0) {
-                errorMessage = "Please enter a valid price"
+                errorMessage = invalidPriceError
                 return@Button
               }
               onSave(stockVal, priceVal)
             },
             shape = RoundedCornerShape(12.dp),
         ) {
-          Text("Save Changes")
+          Text(stringResource(Res.string.btn_save_changes))
         }
       },
       dismissButton = {
@@ -365,7 +391,7 @@ fun UpdateStockDialog(
             onClick = onDismiss,
             shape = RoundedCornerShape(12.dp),
         ) {
-          Text("Cancel")
+          Text(stringResource(Res.string.btn_cancel))
         }
       },
       shape = RoundedCornerShape(20.dp),

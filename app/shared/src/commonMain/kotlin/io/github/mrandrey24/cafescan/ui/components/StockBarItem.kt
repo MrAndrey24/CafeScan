@@ -52,6 +52,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import cafescan.app.shared.generated.resources.Res
+import cafescan.app.shared.generated.resources.cd_edit_stock_price
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun StockBarItem(
@@ -134,7 +137,7 @@ fun StockBarItem(
             IconButton(onClick = onEditClick, modifier = Modifier.size(32.dp)) {
               Icon(
                   imageVector = Icons.Default.Edit,
-                  contentDescription = "Edit Stock and Price",
+                  contentDescription = stringResource(Res.string.cd_edit_stock_price),
                   tint = MaterialTheme.colorScheme.primary,
                   modifier = Modifier.size(18.dp),
               )
