@@ -71,10 +71,27 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import cafescan.app.shared.generated.resources.Res
+import cafescan.app.shared.generated.resources.app_name
+import cafescan.app.shared.generated.resources.basket_is_empty
+import cafescan.app.shared.generated.resources.charge_amount
+import cafescan.app.shared.generated.resources.clear_all
+import cafescan.app.shared.generated.resources.error_invalid_qr
+import cafescan.app.shared.generated.resources.error_out_of_stock
+import cafescan.app.shared.generated.resources.error_product_not_found
+import cafescan.app.shared.generated.resources.items_count
+import cafescan.app.shared.generated.resources.nav_catalog
+import cafescan.app.shared.generated.resources.nav_scanner
+import cafescan.app.shared.generated.resources.nav_stock
+import cafescan.app.shared.generated.resources.nav_today
+import cafescan.app.shared.generated.resources.scanned_basket
+import cafescan.app.shared.generated.resources.total_balance
 import io.github.mrandrey24.cafescan.presentation.ScannerViewModel
 import io.github.mrandrey24.cafescan.presentation.state.ScanError
 import io.github.mrandrey24.cafescan.ui.components.OrderItemRow
 import io.github.mrandrey24.cafescan.ui.components.QrPreviewCard
+import org.jetbrains.compose.resources.getString
+import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -82,7 +99,6 @@ fun HomeScreen(
     onNavigateToDashboard: () -> Unit,
     onNavigateToInventory: () -> Unit,
     onNavigateToCatalog: () -> Unit,
-    //    onNavigateToScanner: () -> Unit,
     viewModel: ScannerViewModel,
 ) {
   val uiState by viewModel.uiState.collectAsState()
@@ -91,11 +107,13 @@ fun HomeScreen(
   LaunchedEffect(uiState.scanError) {
     when (uiState.scanError) {
       is ScanError.InvalidFormat ->
-          snackBarHostState.showSnackbar("QR inválido — no es un producto de CaféScan")
+          snackBarHostState.showSnackbar(getString(Res.string.error_invalid_qr))
       is ScanError.ProductNotFound ->
-          snackBarHostState.showSnackbar("Producto no encontrado en el catálogo")
+          snackBarHostState.showSnackbar(getString(Res.string.error_product_not_found))
 
-      is ScanError.OutOfStock -> snackBarHostState.showSnackbar("Producto sin stock disponible")
+      is ScanError.OutOfStock,
+      is ScanError.InsufficientStock ->
+          snackBarHostState.showSnackbar(getString(Res.string.error_out_of_stock))
       null -> Unit
     }
     viewModel.clearScanError()
@@ -107,7 +125,7 @@ fun HomeScreen(
         CenterAlignedTopAppBar(
             title = {
               Text(
-                  "CaféScan",
+                  stringResource(Res.string.app_name),
                   style = MaterialTheme.typography.headlineSmall,
                   fontWeight = FontWeight.Bold,
                   color = MaterialTheme.colorScheme.onSurface,
@@ -131,7 +149,7 @@ fun HomeScreen(
                               .background(MaterialTheme.colorScheme.primary, CircleShape),
                   )
                   Text(
-                      "${uiState.totalItems} items",
+                      stringResource(Res.string.items_count, uiState.totalItems),
                       style = MaterialTheme.typography.labelMedium,
                       fontWeight = FontWeight.SemiBold,
                       color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -154,8 +172,13 @@ fun HomeScreen(
           NavigationBarItem(
               selected = true,
               onClick = { /* Already here */ },
-              icon = { Icon(Icons.Default.QrCodeScanner, contentDescription = "Scanner") },
-              label = { Text("Scanner") },
+              icon = {
+                Icon(
+                    Icons.Default.QrCodeScanner,
+                    contentDescription = stringResource(Res.string.nav_scanner),
+                )
+              },
+              label = { Text(stringResource(Res.string.nav_scanner)) },
               colors =
                   NavigationBarItemDefaults.colors(
                       selectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -166,20 +189,35 @@ fun HomeScreen(
           NavigationBarItem(
               selected = false,
               onClick = onNavigateToDashboard,
-              icon = { Icon(Icons.Default.History, contentDescription = "Today") },
-              label = { Text("Today") },
+              icon = {
+                Icon(
+                    Icons.Default.History,
+                    contentDescription = stringResource(Res.string.nav_today),
+                )
+              },
+              label = { Text(stringResource(Res.string.nav_today)) },
           )
           NavigationBarItem(
               selected = false,
               onClick = onNavigateToInventory,
-              icon = { Icon(Icons.Default.Inventory, contentDescription = "Stock") },
-              label = { Text("Stock") },
+              icon = {
+                Icon(
+                    Icons.Default.Inventory,
+                    contentDescription = stringResource(Res.string.nav_stock),
+                )
+              },
+              label = { Text(stringResource(Res.string.nav_stock)) },
           )
           NavigationBarItem(
               selected = false,
               onClick = onNavigateToCatalog,
-              icon = { Icon(Icons.Default.LocalOffer, contentDescription = "Catalog") },
-              label = { Text("Catalog") },
+              icon = {
+                Icon(
+                    Icons.Default.LocalOffer,
+                    contentDescription = stringResource(Res.string.nav_catalog),
+                )
+              },
+              label = { Text(stringResource(Res.string.nav_catalog)) },
           )
         }
       },
@@ -202,7 +240,7 @@ fun HomeScreen(
           verticalAlignment = Alignment.CenterVertically,
       ) {
         Text(
-            "Scanned Basket",
+            stringResource(Res.string.scanned_basket),
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface,
@@ -215,12 +253,12 @@ fun HomeScreen(
             ) {
               Icon(
                   imageVector = Icons.Default.Delete,
-                  contentDescription = "Clear all",
+                  contentDescription = stringResource(Res.string.clear_all),
                   tint = MaterialTheme.colorScheme.error,
                   modifier = Modifier.size(18.dp),
               )
               Text(
-                  "Clear all",
+                  stringResource(Res.string.clear_all),
                   color = MaterialTheme.colorScheme.error,
                   fontWeight = FontWeight.Bold,
               )
@@ -252,7 +290,7 @@ fun HomeScreen(
           verticalAlignment = Alignment.Bottom,
       ) {
         Text(
-            "Total Balance",
+            stringResource(Res.string.total_balance),
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.outline,
             modifier = Modifier.padding(bottom = 4.dp),
@@ -285,11 +323,15 @@ fun HomeScreen(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-          Icon(Icons.Default.ShoppingCart, contentDescription = "Purchase")
+          Icon(
+              Icons.Default.ShoppingCart,
+              contentDescription = stringResource(Res.string.nav_scanner),
+          )
           Text(
               text =
-                  if (uiState.basket.isNotEmpty()) "Charge ₡${uiState.totalAmount}"
-                  else "Basket is empty",
+                  if (uiState.basket.isNotEmpty())
+                      stringResource(Res.string.charge_amount, uiState.totalAmount)
+                  else stringResource(Res.string.basket_is_empty),
               fontWeight = FontWeight.Bold,
               fontSize = 16.sp,
           )

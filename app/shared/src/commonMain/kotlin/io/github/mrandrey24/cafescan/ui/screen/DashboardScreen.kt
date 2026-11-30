@@ -70,6 +70,23 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import cafescan.app.shared.generated.resources.Res
+import cafescan.app.shared.generated.resources.btn_back
+import cafescan.app.shared.generated.resources.metric_daily_total
+import cafescan.app.shared.generated.resources.metric_est_profit
+import cafescan.app.shared.generated.resources.metric_items
+import cafescan.app.shared.generated.resources.metric_total_charged
+import cafescan.app.shared.generated.resources.msg_no_sales_today
+import cafescan.app.shared.generated.resources.msg_stock_updated_automatically
+import cafescan.app.shared.generated.resources.nav_catalog
+import cafescan.app.shared.generated.resources.nav_scanner
+import cafescan.app.shared.generated.resources.nav_stock
+import cafescan.app.shared.generated.resources.nav_today
+import cafescan.app.shared.generated.resources.order_item_details_format
+import cafescan.app.shared.generated.resources.subtitle_sales_analytics
+import cafescan.app.shared.generated.resources.title_sale_registered
+import cafescan.app.shared.generated.resources.title_sales_analytics
+import cafescan.app.shared.generated.resources.title_todays_sales_breakdown
 import io.github.mrandrey24.cafescan.domain.entities.OrderItem
 import io.github.mrandrey24.cafescan.presentation.SaleViewModel
 import io.github.mrandrey24.cafescan.presentation.ScannerViewModel
@@ -77,6 +94,7 @@ import io.github.mrandrey24.cafescan.ui.components.MetricCard
 import kotlin.time.Instant
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
+import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -104,7 +122,7 @@ fun DashboardScreen(
         CenterAlignedTopAppBar(
             title = {
               Text(
-                  "Sale registered",
+                  stringResource(Res.string.title_sale_registered),
                   style = MaterialTheme.typography.titleLarge,
                   fontWeight = FontWeight.Bold,
                   color = MaterialTheme.colorScheme.onSurface,
@@ -114,7 +132,7 @@ fun DashboardScreen(
               IconButton(onClick = onBack) {
                 Icon(
                     Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Back",
+                    contentDescription = stringResource(Res.string.btn_back),
                     tint = MaterialTheme.colorScheme.primary,
                 )
               }
@@ -123,7 +141,7 @@ fun DashboardScreen(
               IconButton(onClick = onNavigateToSummary) {
                 Icon(
                     imageVector = Icons.Default.Analytics,
-                    contentDescription = "Analytics",
+                    contentDescription = stringResource(Res.string.title_sales_analytics),
                     tint = MaterialTheme.colorScheme.primary,
                 )
               }
@@ -140,14 +158,24 @@ fun DashboardScreen(
           NavigationBarItem(
               selected = false,
               onClick = onNavigateToScanner,
-              icon = { Icon(Icons.Default.QrCodeScanner, contentDescription = "Scanner") },
-              label = { Text("Scanner") },
+              icon = {
+                Icon(
+                    Icons.Default.QrCodeScanner,
+                    contentDescription = stringResource(Res.string.nav_scanner),
+                )
+              },
+              label = { Text(stringResource(Res.string.nav_scanner)) },
           )
           NavigationBarItem(
               selected = true,
               onClick = { /* Already here */ },
-              icon = { Icon(Icons.Default.History, contentDescription = "Today") },
-              label = { Text("Today") },
+              icon = {
+                Icon(
+                    Icons.Default.History,
+                    contentDescription = stringResource(Res.string.nav_today),
+                )
+              },
+              label = { Text(stringResource(Res.string.nav_today)) },
               colors =
                   NavigationBarItemDefaults.colors(
                       selectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -158,14 +186,24 @@ fun DashboardScreen(
           NavigationBarItem(
               selected = false,
               onClick = onNavigateToInventory,
-              icon = { Icon(Icons.Default.Inventory, contentDescription = "Stock") },
-              label = { Text("Stock") },
+              icon = {
+                Icon(
+                    Icons.Default.Inventory,
+                    contentDescription = stringResource(Res.string.nav_stock),
+                )
+              },
+              label = { Text(stringResource(Res.string.nav_stock)) },
           )
           NavigationBarItem(
               selected = false,
               onClick = onNavigateToCatalog,
-              icon = { Icon(Icons.Default.LocalOffer, contentDescription = "Catalog") },
-              label = { Text("Catalog") },
+              icon = {
+                Icon(
+                    Icons.Default.LocalOffer,
+                    contentDescription = stringResource(Res.string.nav_catalog),
+                )
+              },
+              label = { Text(stringResource(Res.string.nav_catalog)) },
           )
         }
       },
@@ -199,12 +237,12 @@ fun DashboardScreen(
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
           Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             MetricCard(
-                label = "Total Charged",
+                label = stringResource(Res.string.metric_total_charged),
                 value = "₡${displayTotalCharged}",
                 modifier = Modifier.weight(1f),
             )
             MetricCard(
-                label = "Est. Profit",
+                label = stringResource(Res.string.metric_est_profit),
                 value = "+₡${displayEstProfit}",
                 valueColor = MaterialTheme.colorScheme.tertiary,
                 modifier = Modifier.weight(1f),
@@ -212,13 +250,13 @@ fun DashboardScreen(
           }
           Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             MetricCard(
-                label = "Items",
+                label = stringResource(Res.string.metric_items),
                 value = "$displayItems",
                 icon = Icons.Default.Inventory,
                 modifier = Modifier.weight(1f),
             )
             MetricCard(
-                label = "Daily Total",
+                label = stringResource(Res.string.metric_daily_total),
                 value = "₡${displayTotalCharged}",
                 modifier = Modifier.weight(1f),
             )
@@ -250,13 +288,13 @@ fun DashboardScreen(
               )
               Column {
                 Text(
-                    "Sales Analytics & Top Products",
+                    stringResource(Res.string.title_sales_analytics),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
                 Text(
-                    "Tap to filter by day & view most sold items",
+                    stringResource(Res.string.subtitle_sales_analytics),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
                 )
@@ -269,7 +307,7 @@ fun DashboardScreen(
       // Section Header
       item {
         Text(
-            text = "Today's Sales Breakdown",
+            text = stringResource(Res.string.title_todays_sales_breakdown),
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -288,8 +326,7 @@ fun DashboardScreen(
               contentAlignment = Alignment.Center,
           ) {
             Text(
-                text =
-                    "No sales registered today. Scan products on the Scanner screen to make a purchase.",
+                text = stringResource(Res.string.msg_no_sales_today),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.outline,
             )
@@ -326,7 +363,7 @@ fun DashboardScreen(
                     modifier = Modifier.size(16.dp),
                 )
                 Text(
-                    "Stock updated automatically",
+                    stringResource(Res.string.msg_stock_updated_automatically),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.outline,
                 )
@@ -386,7 +423,12 @@ fun OrderItemDetailRow(item: OrderItem) {
               fontWeight = FontWeight.Bold,
           )
           Text(
-              text = "Qty: ${item.quantity} · ₡${item.product.price} unit",
+              text =
+                  stringResource(
+                      Res.string.order_item_details_format,
+                      item.quantity,
+                      item.product.price,
+                  ),
               style = MaterialTheme.typography.bodySmall,
               color = MaterialTheme.colorScheme.outline,
           )

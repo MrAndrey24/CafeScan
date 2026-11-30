@@ -68,11 +68,29 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import cafescan.app.shared.generated.resources.Res
+import cafescan.app.shared.generated.resources.btn_back
+import cafescan.app.shared.generated.resources.header_low_stock_products
+import cafescan.app.shared.generated.resources.items_count
+import cafescan.app.shared.generated.resources.label_products_require_attention
+import cafescan.app.shared.generated.resources.msg_all_products_stocked
+import cafescan.app.shared.generated.resources.msg_no_low_stock
+import cafescan.app.shared.generated.resources.nav_catalog
+import cafescan.app.shared.generated.resources.nav_scanner
+import cafescan.app.shared.generated.resources.nav_stock
+import cafescan.app.shared.generated.resources.nav_today
+import cafescan.app.shared.generated.resources.status_healthy
+import cafescan.app.shared.generated.resources.status_low_stock
+import cafescan.app.shared.generated.resources.status_out_of_stock
+import cafescan.app.shared.generated.resources.status_running_out
+import cafescan.app.shared.generated.resources.subtitle_tap_product_update
+import cafescan.app.shared.generated.resources.title_low_stock_alert
 import io.github.mrandrey24.cafescan.domain.entities.StockItem
 import io.github.mrandrey24.cafescan.domain.entities.StockStatus
 import io.github.mrandrey24.cafescan.presentation.InventoryViewModel
 import io.github.mrandrey24.cafescan.ui.components.StockBarItem
 import io.github.mrandrey24.cafescan.ui.components.UpdateStockDialog
+import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -91,12 +109,17 @@ fun LowStockScreen(
   val lowStockItems =
       remember(uiState.items) { uiState.items.filter { it.status != StockStatus.HEALTHY } }
 
+  val healthyStr = stringResource(Res.string.status_healthy)
+  val runningOutStr = stringResource(Res.string.status_running_out)
+  val lowStockStr = stringResource(Res.string.status_low_stock)
+  val outOfStockStr = stringResource(Res.string.status_out_of_stock)
+
   Scaffold(
       topBar = {
         CenterAlignedTopAppBar(
             title = {
               Text(
-                  "Low Stock Alert",
+                  stringResource(Res.string.title_low_stock_alert),
                   style = MaterialTheme.typography.titleLarge,
                   fontWeight = FontWeight.Bold,
                   color = MaterialTheme.colorScheme.onSurface,
@@ -106,7 +129,7 @@ fun LowStockScreen(
               IconButton(onClick = onBack) {
                 Icon(
                     Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Back",
+                    contentDescription = stringResource(Res.string.btn_back),
                     tint = MaterialTheme.colorScheme.primary,
                 )
               }
@@ -123,20 +146,35 @@ fun LowStockScreen(
           NavigationBarItem(
               selected = false,
               onClick = onNavigateToScanner,
-              icon = { Icon(Icons.Default.QrCodeScanner, contentDescription = "Scanner") },
-              label = { Text("Scanner") },
+              icon = {
+                Icon(
+                    Icons.Default.QrCodeScanner,
+                    contentDescription = stringResource(Res.string.nav_scanner),
+                )
+              },
+              label = { Text(stringResource(Res.string.nav_scanner)) },
           )
           NavigationBarItem(
               selected = false,
               onClick = onNavigateToDashboard,
-              icon = { Icon(Icons.Default.History, contentDescription = "Today") },
-              label = { Text("Today") },
+              icon = {
+                Icon(
+                    Icons.Default.History,
+                    contentDescription = stringResource(Res.string.nav_today),
+                )
+              },
+              label = { Text(stringResource(Res.string.nav_today)) },
           )
           NavigationBarItem(
               selected = true,
               onClick = onBack,
-              icon = { Icon(Icons.Default.Inventory, contentDescription = "Stock") },
-              label = { Text("Stock") },
+              icon = {
+                Icon(
+                    Icons.Default.Inventory,
+                    contentDescription = stringResource(Res.string.nav_stock),
+                )
+              },
+              label = { Text(stringResource(Res.string.nav_stock)) },
               colors =
                   NavigationBarItemDefaults.colors(
                       selectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -147,8 +185,13 @@ fun LowStockScreen(
           NavigationBarItem(
               selected = false,
               onClick = onNavigateToCatalog,
-              icon = { Icon(Icons.Default.LocalOffer, contentDescription = "Catalog") },
-              label = { Text("Catalog") },
+              icon = {
+                Icon(
+                    Icons.Default.LocalOffer,
+                    contentDescription = stringResource(Res.string.nav_catalog),
+                )
+              },
+              label = { Text(stringResource(Res.string.nav_catalog)) },
           )
         }
       },
@@ -197,13 +240,17 @@ fun LowStockScreen(
 
             Column(modifier = Modifier.weight(1f)) {
               Text(
-                  text = "${lowStockItems.size} Products Require Attention",
+                  text =
+                      stringResource(
+                          Res.string.label_products_require_attention,
+                          lowStockItems.size,
+                      ),
                   style = MaterialTheme.typography.titleSmall,
                   fontWeight = FontWeight.Bold,
                   color = MaterialTheme.colorScheme.onErrorContainer,
               )
               Text(
-                  text = "Tap any product to update stock and price",
+                  text = stringResource(Res.string.subtitle_tap_product_update),
                   style = MaterialTheme.typography.bodySmall,
                   color = MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.8f),
               )
@@ -213,7 +260,12 @@ fun LowStockScreen(
       }
 
       // Products Section
-      item { CategoryHeader(title = "LOW STOCK PRODUCTS", count = "${lowStockItems.size} items") }
+      item {
+        CategoryHeader(
+            title = stringResource(Res.string.header_low_stock_products),
+            count = stringResource(Res.string.items_count, lowStockItems.size),
+        )
+      }
 
       if (lowStockItems.isEmpty()) {
         item {
@@ -227,13 +279,13 @@ fun LowStockScreen(
             ) {
               Text("🎉", style = MaterialTheme.typography.displayMedium)
               Text(
-                  "All products are well stocked!",
+                  stringResource(Res.string.msg_all_products_stocked),
                   style = MaterialTheme.typography.titleMedium,
                   fontWeight = FontWeight.Bold,
                   color = MaterialTheme.colorScheme.onSurface,
               )
               Text(
-                  "There are currently no items running low on stock.",
+                  stringResource(Res.string.msg_no_low_stock),
                   style = MaterialTheme.typography.bodyMedium,
                   color = MaterialTheme.colorScheme.outline,
               )
@@ -249,12 +301,12 @@ fun LowStockScreen(
 
           val (statusLabel, statusColor, badgeLabel, badgeColor) =
               when (status) {
-                StockStatus.HEALTHY -> Quad("Healthy", Color(0xFF4CAF50), null, Color.Transparent)
-                StockStatus.LOW -> Quad("Running Out", Color(0xFFD4A373), "LOW", Color(0xFFD4A373))
+                StockStatus.HEALTHY -> Quad(healthyStr, Color(0xFF4CAF50), null, Color.Transparent)
+                StockStatus.LOW -> Quad(runningOutStr, Color(0xFFD4A373), "LOW", Color(0xFFD4A373))
                 StockStatus.CRITICAL ->
-                    Quad("Low Stock", Color(0xFFBA1A1A), "CRITICAL", Color(0xFFBA1A1A))
+                    Quad(lowStockStr, Color(0xFFBA1A1A), "CRITICAL", Color(0xFFBA1A1A))
                 StockStatus.OUT_OF_STOCK ->
-                    Quad("Out of Stock", Color(0xFFBA1A1A), "OUT", Color(0xFFBA1A1A))
+                    Quad(outOfStockStr, Color(0xFFBA1A1A), "OUT", Color(0xFFBA1A1A))
               }
 
           StockBarItem(

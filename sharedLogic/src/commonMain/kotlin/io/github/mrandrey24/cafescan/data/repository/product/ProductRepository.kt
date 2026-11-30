@@ -47,9 +47,10 @@ class ProductRepository(
       withTimeoutOrNull(2.seconds) {
         remoteProductRemoteDataSource.saveProduct(savedLocalProduct)
       }
-    }.onFailure { exception ->
-      println("Failed saving product to remote: $exception")
     }
+        .onFailure { exception ->
+          println("Failed saving product to remote: $exception")
+        }
     return savedLocalProduct
   }
 
@@ -83,12 +84,27 @@ class ProductRepository(
     return localProductDataSource.getProductByStock(id)
   }
 
+  override suspend fun retrieveProductWithAmountAvailability(
+      id: String,
+      amount: Long,
+  ): Boolean {
+    return localProductDataSource.getProductWithAmountAvailability(id, amount)
+  }
+
   override suspend fun isNameExists(name: String): Boolean {
     return localProductDataSource.getProductByName(name)
   }
 
   override suspend fun deleteProduct(id: String) {
     localProductDataSource.deleteProduct(id)
+    runCatching {
+      withTimeoutOrNull(2.seconds) {
+        remoteProductRemoteDataSource.deleteProduct(id)
+      }
+    }
+        .onFailure { exception ->
+          println("Failed deleting product from remote: $exception")
+        }
   }
 
   override suspend fun decrementStock(productId: String, qty: Long) {

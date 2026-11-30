@@ -34,12 +34,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import cafescan.app.shared.generated.resources.Res
+import cafescan.app.shared.generated.resources.empty_state_subtitle
+import cafescan.app.shared.generated.resources.empty_state_title
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun EmptyStateView(
     modifier: Modifier = Modifier,
-    title: String = "No Items Found",
-    subtitle: String = "There are no items to display right now.",
+    title: String = stringResource(Res.string.empty_state_title),
+    subtitle: String = stringResource(Res.string.empty_state_subtitle),
 ) {
   Column(
       modifier = modifier.fillMaxWidth().padding(32.dp),
