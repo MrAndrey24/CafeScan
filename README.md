@@ -9,7 +9,7 @@ This repository is currently an **MVP (Minimum Viable Product)** demonstrating a
 ### Future Roadmap
 - [ ] Multi-user and role-based authentication
 - [ ] Advanced sales analytics and reporting exports
-- [ ] Receipt generation and printing support
+- [ ] Firebase Crashlytics and Analytics integration for crash reporting and telemetry
 
 ## Technology Stack
 
