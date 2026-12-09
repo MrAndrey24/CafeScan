@@ -2,6 +2,15 @@
 
 CafeScan is a cross-platform app for managing a cafe’s product catalog, inventory, and sales. It lets staff create products, adjust stock and prices, generate QR codes, scan items into a sale, and review sales summaries. Product, inventory, and sale data is stored locally first and synchronized with Firebase Firestore when available, so remote failures do not discard the local result.
 
+## Project Status
+
+This repository is currently an **MVP (Minimum Viable Product)** demonstrating a Kotlin Multiplatform architecture with offline-first capabilities and cloud synchronization.
+
+### Future Roadmap
+- [ ] Multi-user and role-based authentication
+- [ ] Advanced sales analytics and reporting exports
+- [ ] Firebase Crashlytics and Analytics integration for crash reporting and telemetry
+
 ## Technology Stack
 
 | Area | Technologies | Description |
